@@ -4,6 +4,14 @@ spring:
     username: postgres
     password: 12345
     driver-class-name: org.postgresql.Driver
+    kafka:
+      bootstrap-servers: localhost:9092
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+        properties:
+          spring.json.type.mapping: > 
+            currencyRateUpdated:com.example.kafka.CurrencyRateUpdatedEvent
 
   jpa:
     hibernate:

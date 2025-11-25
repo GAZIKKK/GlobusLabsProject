@@ -16,11 +16,16 @@ import java.util.stream.Collectors;
 @Service
 public class CurrencyRateService {
 
-    @Autowired
-    private CurrencyRateRepository currencyRateRepository;
+    private final CurrencyRateRepository currencyRateRepository;
+    private final CbrCurrencyService cbrCurrencyService;
+    private final CurrencyRateEventPublisher eventPublisher;
 
-    @Autowired
-    private CbrCurrencyService cbrCurrencyService;
+    public CurrencyRateService(CurrencyRateRepository currencyRateRepository,
+                               CbrCurrencyService cbrCurrencyService, CurrencyRateEventPublisher eventPublisher) {
+        this.currencyRateRepository = currencyRateRepository;
+        this.cbrCurrencyService = cbrCurrencyService;
+        this.eventPublisher = eventPublisher;
+    }
 
     public List<CurrencyRateResponse> getAllRates() {
         return currencyRateRepository.findAll().stream()
